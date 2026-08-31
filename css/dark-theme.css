@@ -1,0 +1,420 @@
+/* ============================================================
+   HighTech — Dark Tech Theme Override
+   最後載入（bootstrap.min.css → style.css → 本檔），只覆蓋配色。
+   移除 <head> 中本檔的 <link> 即可回復原本淺色版。
+
+   注意：本站的 bootstrap.min.css 為 v5.0.0 編譯檔，
+   .bg-primary / .text-primary / .bg-light … 等工具類是「寫死色碼」，
+   不吃 :root 變數，所以下方必須逐一覆蓋這些 class。
+   style.css 內的 var(--bs-primary) / var(--bs-secondary) 則會跟著
+   下方 :root 重新定義自動變色。
+   ============================================================ */
+
+:root {
+    color-scheme: dark;
+
+    /* ---- 五項主軸（依規格） ---- */
+    --bg: #0B1220;
+    --surface: #121A2A;
+    --text: #C7D2E1;
+    --primary: #22D3EE;
+    --primary-hover: #5FE3F7;
+
+    /* ---- 延伸 ---- */
+    --surface-2: #1A2436;
+    --border: #263349;
+    --footer-bg: #070C15;
+    --heading: #F1F5FB;
+    --text-muted: #8A97AC;
+    --on-primary: #0B1220;
+
+    /* 第二強調色：沿用版型原本的品牌薄荷綠（深底上對比 9.7:1），
+       未改用規格中「選用」的靛紫 #6366F1（深底對比僅約 3.4:1，內文會不過 AA）。 */
+    --accent: #26D48C;
+    --accent-hover: #4FE3A8;
+
+    /* ---- 對映 Bootstrap 既有變數，讓 style.css 的 var() 跟著變 ---- */
+    --bs-primary: var(--primary);
+    --bs-secondary: var(--accent);
+    --bs-light: var(--surface);
+    --bs-body-bg: var(--bg);
+    --bs-body-color: var(--text);
+}
+
+
+/*** 全域 Start ***/
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+}
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+    color: var(--heading);
+}
+
+a {
+    color: var(--primary);
+}
+
+a:hover {
+    color: var(--primary-hover);
+}
+
+/* 用 .h5 當連結的（contact 卡片的電話 / Email）維持標題色，hover 才轉主色 */
+a.h1, a.h2, a.h3, a.h4, a.h5, a.h6 {
+    color: var(--heading);
+}
+
+a.h1:hover, a.h2:hover, a.h3:hover,
+a.h4:hover, a.h5:hover, a.h6:hover {
+    color: var(--primary);
+}
+
+hr {
+    border-color: var(--border);
+}
+
+/*** 全域 End ***/
+
+
+/*** 工具類反轉 Start ***/
+
+/* 原淺色區塊 → 深色卡片面 */
+.bg-light,
+.bg-white,
+.bg-body {
+    background-color: var(--surface) !important;
+}
+
+/* 原深色區塊（topbar / footer）→ 比底色再深一階 */
+.bg-dark {
+    background-color: var(--footer-bg) !important;
+}
+
+/* 品牌色底：主色 = cyan，第二色 = 薄荷綠 */
+.bg-primary {
+    background-color: var(--primary) !important;
+}
+
+.bg-secondary {
+    background-color: var(--accent) !important;
+}
+
+/* 整段式（container-fluid）的品牌色底不適合直接翻成亮色滿版，改成深色面 */
+.container-fluid.bg-primary {                 /* Navbar 外框 */
+    background-color: var(--surface) !important;
+    border-bottom: 1px solid var(--border);
+}
+
+.container-fluid.bg-secondary {               /* 數據 Fact 區 */
+    background-color: var(--surface-2) !important;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+/* 文字工具類 */
+.text-primary { color: var(--primary) !important; }
+.text-secondary { color: var(--accent) !important; }
+.text-light { color: var(--text) !important; }
+.text-muted { color: var(--text-muted) !important; }
+.text-white-50 { color: var(--text-muted) !important; }
+.text-dark, .text-body { color: var(--text) !important; }
+
+/* 邊框 */
+.border,
+.border-top,
+.border-bottom,
+.border-start,
+.border-end {
+    border-color: var(--border) !important;
+}
+
+.border-white {
+    border-color: var(--border) !important;
+}
+
+.border-primary {
+    border-color: rgba(34, 211, 238, .35) !important;
+}
+
+/*** 工具類反轉 End ***/
+
+
+/*** Topbar Start ***/
+
+/* 社群圓鈕：淺底 → 深色面 + 主色圖示 */
+.topbar .top-link .bg-light {
+    background-color: var(--surface-2) !important;
+    border: 1px solid var(--border);
+}
+
+/* #note 跑馬燈的 small 沿用父層 .text-secondary */
+#note small {
+    color: inherit;
+}
+
+/*** Topbar End ***/
+
+
+/*** Navbar Start ***/
+
+.navbar .navbar-nav .nav-link {
+    color: var(--text);
+}
+
+.navbar .navbar-nav .nav-link:hover,
+.navbar .navbar-nav .nav-link.active {
+    color: var(--accent) !important;
+}
+
+.navbar .dropdown-menu {
+    background-color: var(--surface-2);
+    border: 1px solid var(--border);
+}
+
+.navbar .dropdown-item {
+    color: var(--text);
+}
+
+.navbar .dropdown-item:hover,
+.navbar .dropdown-item:focus {
+    background-color: var(--surface);
+    color: var(--primary);
+}
+
+/*** Navbar End ***/
+
+
+/*** Carousel / Page Header Start ***/
+
+/* 主視覺遮罩：加深到 .70 → .92，確保任何亮度的主視覺上白字都 ≥ 7:1 */
+.carousel-item::after {
+    background: linear-gradient(180deg, rgba(11, 18, 32, .70), rgba(11, 18, 32, .92));
+}
+
+/* 只換 background-image，background-size: cover 沿用 style.css */
+.page-header {
+    background-image:
+        linear-gradient(180deg, rgba(11, 18, 32, .72), rgba(11, 18, 32, .92)),
+        url(../img/carousel-1.jpg);
+}
+
+/* 左右箭頭底色由 style.css 的 var(--bs-primary/secondary) 自動變 cyan / 薄荷綠，
+   Bootstrap 的箭頭圖示是白色 SVG，翻黑才看得清楚 */
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    filter: invert(1);
+}
+
+/* 主視覺按鈕：亮底一律配深字 */
+.carousel-caption .carousel-content a button.carousel-content-btn1,
+.carousel-caption .carousel-content a button.carousel-content-btn1:hover,
+.carousel-caption .carousel-content a button.carousel-content-btn2,
+.carousel-caption .carousel-content a button.carousel-content-btn2:hover {
+    color: var(--on-primary);
+}
+
+/*** Carousel / Page Header End ***/
+
+
+/*** Button Start ***/
+
+.btn-primary {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: var(--on-primary);
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+    background-color: var(--primary-hover);
+    border-color: var(--primary-hover);
+    color: var(--on-primary);
+}
+
+.btn-secondary {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-primary);
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus,
+.btn-secondary:active {
+    background-color: var(--accent-hover);
+    border-color: var(--accent-hover);
+    color: var(--on-primary);
+}
+
+/* HTML 上寫死的 .text-white 落在亮底按鈕上會只剩 1.8:1，一律翻成深字 */
+.btn-secondary.text-white,
+.btn-secondary .text-white,
+.btn-primary.text-white,
+.btn.bg-primary.text-white,
+.btn.bg-secondary.text-white {
+    color: var(--on-primary) !important;
+}
+
+/* 淺色按鈕（頁尾社群圓鈕）→ 深色面 */
+.btn-light {
+    background-color: var(--surface-2);
+    border-color: var(--border);
+    color: var(--text);
+}
+
+.btn-light:hover,
+.btn-light:focus {
+    background-color: var(--surface);
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+/* 亮底圓鈕內的圖示（contact 三個聯絡方式）翻深字 */
+.btn-square.bg-secondary > i,
+.btn-sm-square.bg-secondary > i,
+.btn-md-square.bg-secondary > i,
+.btn-lg-square.bg-secondary > i,
+.btn-square.bg-primary > i,
+.btn-sm-square.bg-primary > i,
+.btn-md-square.bg-primary > i,
+.btn-lg-square.bg-primary > i {
+    color: var(--on-primary) !important;
+}
+
+/* 回到頂端 */
+.back-to-top i {
+    color: var(--on-primary) !important;
+}
+
+/*** Button End ***/
+
+
+/*** Services Start ***/
+
+.services .services-item {
+    box-shadow: 0 0 0 1px var(--border), 0 18px 40px rgba(0, 0, 0, .45);
+}
+
+.services .services-item:hover {
+    box-shadow: 0 0 0 1px rgba(34, 211, 238, .45), 0 18px 44px rgba(0, 0, 0, .55);
+}
+
+/* hover 遮罩：原本是亮藍 rgba(3,43,243,.8)，改為主色微光 + 深底 */
+.services-content::after {
+    background: linear-gradient(180deg, rgba(34, 211, 238, .16), rgba(11, 18, 32, .94));
+}
+
+/*** Services End ***/
+
+
+/*** Blog Start ***/
+
+.blog-item {
+    border: 1px solid var(--border);
+}
+
+/* 頭像外框原為白圈，改成低調邊框色 */
+.blog-content img.border-white,
+.blog-content img.border {
+    border-color: var(--border) !important;
+}
+
+/* 卡片底部的主色橫條：cyan 底一律配深字、深圖示 */
+.blog-coment,
+.blog-coments {
+    border-color: rgba(11, 18, 32, .25) !important;
+}
+
+.blog-coment .text-white,
+.blog-coments .text-white,
+.blog-coment i,
+.blog-coments i,
+.blog-item span.bg-primary.text-white {
+    color: var(--on-primary) !important;
+}
+
+/* Share 滑出區塊在薄荷綠底上，文字與圖示同樣翻深 */
+.blog-btn-icon .blog-icon-1 p,
+.blog-btn-icon .blog-icon-1 i,
+.blog-btn-icon .blog-icon-2 i,
+.blog-item .blog-icon .btn {
+    color: var(--on-primary) !important;
+}
+
+/*** Blog End ***/
+
+
+/*** Contact Start ***/
+
+/* 原本是淺薄荷漸層蓋在 background.jpg 上，改成深色漸層 */
+.contact-detail::before {
+    background: linear-gradient(rgba(11, 18, 32, .92), rgba(11, 18, 32, .72)), url(../img/background.jpg) center center no-repeat;
+    background-size: cover;
+}
+
+/* 原本寫死 #26d48c 的地圖框與表單框 → 深色面 */
+.contact-map,
+.contact-form {
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+
+/*** Contact End ***/
+
+
+/*** Form Start ***/
+
+.form-control,
+.form-select,
+textarea,
+input {
+    background-color: var(--surface-2);
+    color: var(--text);
+}
+
+/* HTML 上帶 .border-0，需用同等特異度補回可辨識的邊框 */
+.form-control.border-0,
+.form-select.border-0 {
+    border: 1px solid var(--border) !important;
+}
+
+.form-control::placeholder,
+textarea::placeholder {
+    color: var(--text-muted);
+    opacity: 1;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: var(--surface-2);
+    border-color: var(--primary);
+    color: var(--text);
+    box-shadow: 0 0 0 .2rem rgba(34, 211, 238, .25);
+}
+
+.form-control.border-0:focus,
+.form-select.border-0:focus {
+    border: 1px solid var(--primary) !important;
+}
+
+/*** Form End ***/
+
+
+/*** Footer Start ***/
+
+.footer {
+    color: var(--text);
+}
+
+.footer .hightech-link a:hover {
+    background: var(--accent);
+}
+
+.footer .hightech-link a:hover i {
+    color: var(--on-primary) !important;
+}
+
+/*** Footer End ***/
